@@ -1,0 +1,42 @@
+# Quick checks on every push and pull request: the Lua files load
+# without syntax errors, and the quest data build tools pass their
+# tests and lint.
+
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lua:
+    name: Lua syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1 (the version WoW uses)
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Check every .lua file compiles
+        run: |
+          for f in *.lua; do
+            luac5.1 -p "$f" && echo "ok: $f"
+          done
+
+  tools:
+    name: Build tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Test
+        run: pytest

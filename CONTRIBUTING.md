@@ -90,6 +90,24 @@ pytest
 - Pull requests are squash-merged, so don't worry about tidying up
   your commit history.
 
+## Releasing (maintainers)
+
+Releases are automated: pushing a version tag builds the player zip
+(see `.pkgmeta`) and uploads it to CurseForge and GitHub Releases.
+
+1. Bump `## Version:` in `ZoneFocus.toc` and `version` in
+   `pyproject.toml`.
+2. Add a section at the top of `CHANGELOG.md`.
+3. Merge to `main`, then tag it: on GitHub, **Releases > Draft a new
+   release**, create the tag `vX.Y.Z` on `main`, and publish.
+   Tags containing `beta` or `alpha` (e.g. `v1.1.0-beta1`) upload as
+   Beta or Alpha files instead of a Release.
+4. Watch the **Actions** tab: the *Release* run should finish green,
+   and the file appears on CurseForge as "Under Review".
+
+The workflow needs a `CF_API_TOKEN` repository secret; it stops with
+an error if that's missing, rather than skipping CurseForge.
+
 ## License
 
 Zone Focus is MIT licensed. By contributing, you agree that your
