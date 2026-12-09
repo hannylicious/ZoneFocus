@@ -1,0 +1,70 @@
+name: Quest data problem
+description: >-
+  A quest is counted wrong, missing, in the wrong zone, or a dungeon's
+  quests show up in the wrong place.
+title: "[Data] "
+labels: ["quest data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zone Focus's quest counts come from a database built from the
+        community-run All The Things project. Specific examples help a
+        lot: a quest name or ID we can look up.
+
+        Find a quest's ID in the *Quest log* section of `/zf debug`
+        (e.g. `Raptor Mastery (id 196, db 1434)`) or on a WoW database
+        site.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's wrong?
+      options:
+        - Counted as "available", but I can't pick it up
+        - A quest I can get isn't counted
+        - Counted in the wrong zone
+        - Already done, but not counted as done
+        - Dungeon quests show up in the wrong zone (or not at all)
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: quests
+    attributes:
+      label: Which quest(s)?
+      description: Names and, if you can, quest IDs.
+      placeholder: |
+        Raptor Mastery (196)
+        "Pretty Boy" Duncan (189)
+    validations:
+      required: true
+
+  - type: input
+    id: zone
+    attributes:
+      label: Zone
+      placeholder: Stranglethorn Vale
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: >-
+        Anything that explains it: e.g. "needs Honored with Booty Bay",
+        "only after finishing the chain in Westfall", "the giver is in
+        Booty Bay, not Stranglethorn".
+
+  - type: textarea
+    id: debug
+    attributes:
+      label: "/zf debug output"
+      description: >-
+        Run it in the zone in question. Press Ctrl+A, then Ctrl+C in
+        its window, and paste here.
+      render: text
+    validations:
+      required: true
