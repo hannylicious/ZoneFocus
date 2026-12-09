@@ -4,7 +4,7 @@
 ## Author: hannylicious
 ## X-License: MIT
 ## X-Website: https://github.com/hannylicious/ZoneFocus
-## Version: 0.6.3
+## Version: 1.0.0
 ## IconTexture: Interface\AddOns\ZoneFocus\Media\Icon
 ## SavedVariables: ZoneFocusDB
 
