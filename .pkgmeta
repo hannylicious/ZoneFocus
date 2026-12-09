@@ -1,0 +1,15 @@
+# Build settings for the BigWigs packager (CurseForge / GitHub releases).
+# Players get only the add-on itself: ZoneFocus.toc, the .lua files,
+# Media/ and LICENSE.
+package-as: ZoneFocus
+
+ignore:
+  - .github
+  - .gitignore
+  - docs
+  - tests
+  - tools
+  - pyproject.toml
+  - README.md
+  - CURSEFORGE.md
+  - CONTRIBUTING.md
