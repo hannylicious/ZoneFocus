@@ -1,6 +1,6 @@
 [project]
 name = "zonefocus-tools"
-version = "0.6.3"
+version = "1.0.0"
 description = "Build tools for the Zone Focus WoW Forever add-on"
 authors = [{ name = "hannylicious" }]
 license = "MIT"
