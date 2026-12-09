@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Zone Focus
+## Notes: Your quest tracker, locked on to where you are. Zone quests in, clutter out, and live progress for every zone.
+## Author: hannylicious
+## X-License: MIT
+## X-Website: https://github.com/hannylicious/ZoneFocus
+## Version: 0.6.3
+## IconTexture: Interface\AddOns\ZoneFocus\Media\Icon
+## SavedVariables: ZoneFocusDB
+
+ZoneFocusData.lua
+ZoneFocus.lua

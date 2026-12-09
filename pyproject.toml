@@ -1,0 +1,18 @@
+[project]
+name = "zonefocus-tools"
+version = "0.6.3"
+description = "Build tools for the Zone Focus WoW Forever add-on"
+authors = [{ name = "hannylicious" }]
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
