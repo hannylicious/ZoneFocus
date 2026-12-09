@@ -1,0 +1,37 @@
+name: Feature idea
+description: Suggest something new, or a better way to do something.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome! Telling us the *problem* you're running
+        into matters more than the exact solution: there may be a
+        simpler way to solve it.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: >-
+        e.g. When I'm in a city, my tracker empties out, but I'd like
+        to see quests I can turn in there.
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you picture it working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?
+      description: >-
+        Other add-ons, settings, or workarounds (e.g. zone groups or
+        Always/Never rules).
