@@ -1,0 +1,81 @@
+name: Bug report
+description: Something isn't working, or a red Lua error appeared.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! The `/zf debug`
+        output below is the single most useful thing you can include:
+        it tells us your version, zone, settings and quest log at a
+        glance.
+
+        **Wrong quest counts?** Use the *Quest data problem* form
+        instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: Zone Focus version
+      description: The first line of `/zf debug`, or the AddOns list.
+      placeholder: "0.6.3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      placeholder: >-
+        e.g. I entered Feralas and my Dire Maul quests weren't tracked.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can make it happen again, how?
+      placeholder: |
+        1. Pick up ...
+        2. Fly to ...
+        3. ...
+
+  - type: textarea
+    id: debug
+    attributes:
+      label: "/zf debug output"
+      description: >-
+        Type `/zf debug` in game where the problem happens. In the
+        window that opens, press Ctrl+A, then Ctrl+C, and paste here.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: lua-error
+    attributes:
+      label: Lua error (if any)
+      description: >-
+        The full text of any red error. The BugSack add-on catches
+        these and makes them easy to copy.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this isn't a duplicate.
+          required: true
+        - label: >-
+            I tried with only Zone Focus enabled (optional, but it
+            rules out conflicts with other add-ons).
