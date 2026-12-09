@@ -1,0 +1,41 @@
+# Builds the player zip and uploads it to CurseForge and GitHub
+# Releases whenever a version tag is pushed, e.g. v1.0.1.
+#
+# Tags containing "beta" or "alpha" (v1.1.0-beta1) upload as Beta or
+# Alpha files; any other tag uploads as a Release.
+#
+# Needs a repository secret named CF_API_TOKEN (a CurseForge API token
+# from https://authors.curseforge.com/account/api-tokens).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write  # to create the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      # Without a token the packager quietly skips CurseForge, so a
+      # release could look fine with nothing uploaded. Fail instead.
+      - name: Check the CurseForge token is set
+        if: env.CF_API_TOKEN == ''
+        run: |
+          echo "::error::The CF_API_TOKEN secret is missing. Add it under Settings > Secrets and variables > Actions."
+          exit 1
+
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the packager needs tag history
+
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2
