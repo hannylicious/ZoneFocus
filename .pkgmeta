@@ -13,3 +13,8 @@ ignore:
   - README.md
   - CURSEFORGE.md
   - CONTRIBUTING.md
+
+# Use CHANGELOG.md as the changelog for each upload.
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
